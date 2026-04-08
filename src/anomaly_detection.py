@@ -37,7 +37,6 @@ class AnomalyDetector:
         self._isolation_forest = None
 
     def fit(self, transactions: List[Transaction]) -> "AnomalyDetector":
-        """Fit the detector on historical transactions."""
         if len(transactions) < 2:
             return self
 
@@ -46,7 +45,7 @@ class AnomalyDetector:
         self._amount_std = float(np.std(amounts))
         if self._amount_std == 0:
             self._amount_std = 1.0
-
+          # Isolation Forest 
         self._isolation_forest = IsolationForest(
             contamination=self.contamination,
             random_state=self.random_state
@@ -56,7 +55,6 @@ class AnomalyDetector:
         return self
 
     def detect_anomalies(self, transactions: List[Transaction]) -> List[AnomalyAlert]:
-        """Detect anomalies in the given transactions. Returns list of AnomalyAlert."""
         if not self._is_fitted or not transactions:
             return []
 

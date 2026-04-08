@@ -264,3 +264,19 @@ transaction_id,user_id,amount,description,category,merchant,timestamp
 263,jahnavi,-2000.0,Online shopping,shopping,Flipkart,2025-02-26 00:00:00
 264,jahnavi,-800.0,Cab to airport,transport,Uber,2025-02-27 00:00:00
 265,jahnavi,50000.0,Monthly salary,other,Company,2025-03-01 00:00:00
+266,Sankeerthana,-699.0,Amazon,shopping,,2026-03-13 00:00:00
+267,Sankeerthana,-500.0,Uber,transport,,2026-03-13 00:00:00
+268,Sankeerthana,-5670.0,Swiggy,food,,2026-03-13 00:00:00
+269,Sankeerthana,-3499.0,exam fee,education,,2026-03-13 00:00:00
+270,Sankeerthana,-3899.0,dmart,bills,,2026-02-25 00:00:00
+271,Sankeerthana,-6300.0,Swiggy,food,,2026-03-13 00:00:00
+272,Sankeerthana,-2500.0,Swiggy,food,,2026-03-03 00:00:00
+273,Sankeerthana,-2000.0,Uber,transport,,2026-03-13 00:00:00
+274,Sankeerthana,-9999.0,amazon,shopping,,2026-03-03 00:00:00
+275,Sankeerthana,-5000.0,Trip with family,transport,,2026-01-13 00:00:00
+276,Sankeerthana,-500.0,Uber,transport,,2026-03-13 00:00:00
+277,Sankeerthana,-3000.0,CRT fees,education,,2026-04-08 00:00:00
+278,Sankeerthana,-250.0,Swiggy,food,,2026-04-08 00:00:00
+279,Sankeerthana,-20000.0,Luxury car Purchase,housing,,2026-04-08 00:00:00
+280,Sankeerthana,-2500.0,exam fees,education,,2026-04-08 00:00:00
+281,Sankeerthana,-5100.0,Myntra,shopping,,2026-04-08 00:00:00

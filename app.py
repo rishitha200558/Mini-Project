@@ -56,9 +56,7 @@ pipeline = None
 data_loader = None
 
 
-class WebDataLoader(ExampleDataLoader):
-    """Data loader for web application."""
-    
+class WebDataLoader(ExampleDataLoader):    
     def __init__(self):
         self.transactions = []
         self.user_profiles = {}
@@ -70,7 +68,6 @@ class WebDataLoader(ExampleDataLoader):
     
     def load_user_profile(self, user_id):
         return self.user_profiles.get(user_id)
-    
     def add_transaction(self, transaction):
         """Add a transaction."""
         self.transactions.append(transaction)
@@ -78,7 +75,6 @@ class WebDataLoader(ExampleDataLoader):
     def add_user_profile(self, user_profile):
         """Add a user profile."""
         self.user_profiles[user_profile.user_id] = user_profile
-
 
 def ensure_data_files():
     """Ensure data/transactions.csv and data/users.csv exist; seed from sample files if missing."""
@@ -89,7 +85,6 @@ def ensure_data_files():
     if not os.path.exists(DATA_USERS_CSV) and os.path.exists(SAMPLE_USERS):
         import shutil
         shutil.copy(SAMPLE_USERS, DATA_USERS_CSV)
-
 
 def get_user_by_email(email):
     """Look up user by email in data/users.csv. Returns dict with user_id, email, monthly_income, savings_goal or None."""
@@ -108,16 +103,13 @@ def get_user_by_email(email):
                 }
     return None
 
-
 def switch_to_csv_loader():
-    """Switch global data_loader and pipeline to use CSV data files (persisted)."""
     global pipeline, data_loader
     ensure_data_files()
     data_loader = CSVDataLoader(
         transactions_file=DATA_TRANSACTIONS_CSV,
         users_file=DATA_USERS_CSV,
     )
-    # CSVDataLoader caches; start fresh from disk
     try:
         data_loader._transactions_cache = None
         data_loader._users_cache = None
