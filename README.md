@@ -211,14 +211,6 @@ cd C:\Users\jahna\Downloads\MiniProject
 python app.py
 ```
 
-### Charts not showing
-- Ensure you have internet (Chart.js loads via CDN).
-- Open DevTools → Console for errors.
 
----
 
-## Docs
-
-- `UI_IMPROVEMENTS.md` — UI system & responsive design notes
-- `data/ReadmeFiles/README.md` — dataset + mini-project notes (extended)
 

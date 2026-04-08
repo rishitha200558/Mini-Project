@@ -318,6 +318,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 (function() {
     var notifications = {{ (notifications or [])|tojson }};
+    if (typeof MiniApp !== 'undefined' && MiniApp.showToast && notifications.length > 0) {
+    notifications.forEach(function(n) {
+        MiniApp.showToast(n.message, n.type || 'info');
+    });
+}
     var budgets = {{ (budgets or {})|tojson }};
     var categorySpending = {{ (category_spending or {})|tojson }};
     var btnNotif = document.getElementById('btn-notifications-popup');
