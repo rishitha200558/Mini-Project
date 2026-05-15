@@ -280,3 +280,7 @@ transaction_id,user_id,amount,description,category,merchant,timestamp
 279,Sankeerthana,-20000.0,Luxury car Purchase,housing,,2026-04-08 00:00:00
 280,Sankeerthana,-2500.0,exam fees,education,,2026-04-08 00:00:00
 281,Sankeerthana,-5100.0,Myntra,shopping,,2026-04-08 00:00:00
+282,jahnavi,-128.0,Burger,food,Food Delivery,2026-05-15 00:00:00
+283,jahnavi,-2000.0,Netflix,entertainment,,2026-05-15 00:00:00
+284,jahnavi,-6000.0,Myntra,shopping,,2026-05-09 00:00:00
+285,jahnavi,-3500.0,Trip with family,transport,,2026-05-15 00:00:00
