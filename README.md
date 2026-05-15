@@ -9,6 +9,7 @@ You can:
 - View **Financial Insights charts** (Chart.js)
 - Set **category budgets** (CSV-backed) and track spending vs limits
 - Get **smart rule-based notifications**
+- Receive **real-time email alerts using EmailJS**
 - See a **Finance Health Score (0–100)**
 
 ---
@@ -29,6 +30,42 @@ python app.py
 
 Open in browser:
 - `http://127.0.0.1:5000`
+
+---
+
+## EmailJS Setup (Optional)
+
+This project includes lightweight **EmailJS integration** for real-time finance alert notifications.
+
+### Setup Steps
+
+1. Create a free account:
+   - https://www.emailjs.com/
+
+2. Connect your Gmail service
+
+3. Create an email template
+
+4. Replace placeholders inside:
+
+```text
+static/js/email-alerts.js
+```
+
+Update:
+
+```javascript
+emailjs.init("YOUR_PUBLIC_KEY");
+
+emailjs.send(
+    "YOUR_SERVICE_ID",
+    "YOUR_TEMPLATE_ID",
+```
+
+with your actual EmailJS credentials.
+
+### Note
+For GitHub safety, placeholder keys are kept in the repository.
 
 ---
 
@@ -73,12 +110,14 @@ This is a clean flow for a **5–7 minute** mini-project presentation.
      - **Budget Summary card updates instantly** (DOM update, no refresh)
      - Explain: budgets persist in `data/budgets.csv`
 
-5) **Smart Notifications**
+5) **Smart Notifications + Email Alerts**
    - Click **Notifications**
    - Explain rules:
      - High category spending relative to income
      - Budget exceeded warnings
      - Anomaly alerts (when anomaly detector is fitted)
+   - Explain:
+     - Important alerts can trigger real-time EmailJS notifications
 
 6) **Finance Health Score**
    - Show the score card (0–100)
@@ -99,10 +138,11 @@ Explain the pipeline and integrations briefly:
 - **Backend**: Flask routes + lightweight JSON APIs
 - **ML**: anomaly detection, categorization, savings & expense analyzers
 - **Frontend**: template-based UI with reusable modal/toast utilities, Chart.js for visualization
+- **Notifications**: real-time email alerts using EmailJS integration
 
 ### Part D — Wrap-up (30 sec)
 - Summarize outcomes:
-  - “A mini finance app with ML insights, interactive charts, budgets, smart notifications, and a health score.”
+  - “A mini finance app with ML insights, interactive charts, budgets, smart notifications, email alerts, and a finance health score.”
 - Mention next steps:
   - authentication, persistence DB, export reports, dark mode, stronger ML category model, etc.
 
@@ -130,12 +170,13 @@ Automatically aggregates from transactions and updates dynamically after **Quick
 - Modal **Manage Budgets** writes to CSV
 - Summary updates instantly after save (DOM update)
 
-### 4) Smart notifications (rule-based)
+### 4) Smart notifications (rule-based + EmailJS)
 Module: `src/notifications_engine.py`
 - High category spend vs income
 - Budget exceeded warnings
 - Anomaly alerts (when detector fitted)
 - Optional high-spending day tip
+- Real-time email alerts using EmailJS integration
 
 ### 5) AI Expense categorization (rule-based)
 Module: `src/category_predictor.py`
@@ -144,6 +185,7 @@ Module: `src/category_predictor.py`
 
 ### 6) Finance Health Score (0–100)
 Module: `src/finance_score.py`
+
 Weights:
 - Savings rate 30%
 - Budget adherence 30%
@@ -169,6 +211,7 @@ Weights:
 - rule-based notifications (budgets + income + anomalies)
 - finance score
 - chart aggregates via APIs for Chart.js
+- EmailJS-powered alert notifications
 
 ---
 
@@ -200,6 +243,19 @@ Weights:
 
 ---
 
+## Technologies Used
+
+- Python
+- Flask
+- Chart.js
+- JavaScript
+- HTML/CSS
+- Machine Learning (Scikit-learn)
+- EmailJS
+- CSV-based storage
+
+---
+
 ## Troubleshooting
 
 ### ModuleNotFoundError / import issues
@@ -211,6 +267,13 @@ cd C:\Users\jahna\Downloads\MiniProject
 python app.py
 ```
 
+---
 
+## Future Improvements
 
-
+- Database integration (SQLite/PostgreSQL)
+- User authentication system
+- Export reports (PDF/Excel)
+- Dark mode UI
+- Stronger ML categorization model
+- Multi-user notification support

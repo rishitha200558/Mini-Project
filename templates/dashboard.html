@@ -314,14 +314,27 @@ document.addEventListener('DOMContentLoaded', function() {
 
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="{{ url_for('static', filename='js/financial-charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/email-alerts.js') }}"></script>
 <script>
 (function() {
     var notifications = {{ (notifications or [])|tojson }};
     if (typeof MiniApp !== 'undefined' && MiniApp.showToast && notifications.length > 0) {
     notifications.forEach(function(n) {
-        MiniApp.showToast(n.message, n.type || 'info');
-    });
+    MiniApp.showToast(n.message, n.type || 'info');
+
+    // Send email only for warning/critical alerts
+    if (
+        typeof sendFinanceAlert === 'function' &&
+        (n.type === 'warning' || n.type === 'critical')
+    ) {
+        sendFinanceAlert(
+            "{{ user_id }}",
+            n.message
+        );
+    }
+});
 }
     var budgets = {{ (budgets or {})|tojson }};
     var categorySpending = {{ (category_spending or {})|tojson }};
