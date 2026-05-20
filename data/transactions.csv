@@ -284,3 +284,58 @@ transaction_id,user_id,amount,description,category,merchant,timestamp
 283,jahnavi,-2000.0,Netflix,entertainment,,2026-05-15 00:00:00
 284,jahnavi,-6000.0,Myntra,shopping,,2026-05-09 00:00:00
 285,jahnavi,-3500.0,Trip with family,transport,,2026-05-15 00:00:00
+286,Rakesh,50000.0,Monthly salary,other,Company,2024-10-01 00:00:00
+287,Rakesh,-15000.0,Rent payment,other,Landlord,2024-10-01 00:00:00
+288,Rakesh,-3200.0,Grocery shopping,food,BigBasket,2024-10-05 00:00:00
+289,Rakesh,-800.0,Uber to office,transport,Uber,2024-10-08 00:00:00
+290,Rakesh,50000.0,Monthly salary,other,Company,2024-11-01 00:00:00
+291,Rakesh,-15000.0,Rent payment,other,Landlord,2024-11-01 00:00:00
+292,Rakesh,-1800.0,Grocery at BigBasket,food,BigBasket,2024-11-03 00:00:00
+293,Rakesh,-2200.0,Zomato food delivery,food,Zomato,2024-11-06 00:00:00
+294,Rakesh,-600.0,Metro recharge,transport,Metro,2024-11-04 00:00:00
+295,Rakesh,-1200.0,Phone bill,bills,Operator,2024-11-05 00:00:00
+296,Rakesh,-2500.0,Restaurant dinner,food,Restaurant,2024-11-08 00:00:00
+297,Rakesh,-3500.0,Shopping at mall,shopping,Mall,2024-11-10 00:00:00
+298,Rakesh,-900.0,Uber ride,transport,Uber,2024-11-12 00:00:00
+299,Rakesh,-2000.0,Electricity bill,bills,Board,2024-11-15 00:00:00
+300,Rakesh,-1500.0,Internet bill,bills,Provider,2024-11-18 00:00:00
+301,Rakesh,50000.0,Monthly salary,other,Company,2024-12-01 00:00:00
+302,Rakesh,-15000.0,Rent payment,other,Landlord,2024-12-01 00:00:00
+303,Rakesh,-50000.0,Electronics purchase,shopping,Electronics Store,2024-12-10 00:00:00
+304,Rakesh,-2000.0,Grocery,food,BigBasket,2024-12-03 00:00:00
+305,Rakesh,-1800.0,Zomato delivery,food,Zomato,2024-12-07 00:00:00
+306,Rakesh,-1200.0,Netflix subscription,other,Netflix,2024-12-05 00:00:00
+307,Rakesh,-800.0,Uber,transport,Uber,2024-12-09 00:00:00
+308,Rakesh,-3000.0,Shopping,shopping,Amazon,2024-12-14 00:00:00
+309,Rakesh,-1100.0,Phone bill,bills,Operator,2024-12-16 00:00:00
+310,Rakesh,50000.0,Monthly salary,other,Company,2025-01-01 00:00:00
+311,Rakesh,-15000.0,Rent payment,other,Landlord,2025-01-01 00:00:00
+312,Rakesh,-2800.0,Grocery,food,BigBasket,2025-01-04 00:00:00
+313,Rakesh,-1500.0,Restaurant,food,Restaurant,2025-01-08 00:00:00
+314,Rakesh,-700.0,Metro and cab,transport,Metro,2025-01-06 00:00:00
+315,Rakesh,-2500.0,Online shopping,shopping,Flipkart,2025-01-12 00:00:00
+316,Rakesh,-2000.0,Electricity bill,bills,Board,2025-01-15 00:00:00
+317,Rakesh,50000.0,Monthly salary,other,Company,2025-02-01 00:00:00
+318,Rakesh,-15000.0,Rent payment,other,Landlord,2025-02-01 00:00:00
+319,Rakesh,-3000.0,Grocery,food,BigBasket,2025-02-05 00:00:00
+320,Rakesh,-2400.0,Zomato and cafe,food,Zomato,2025-02-10 00:00:00
+321,Rakesh,-900.0,Uber,transport,Uber,2025-02-14 00:00:00
+322,Rakesh,-1800.0,Bills,bills,Provider,2025-02-18 00:00:00
+323,Rakesh,-2200.0,Shopping,shopping,Mall,2025-02-22 00:00:00
+324,Rakesh,-1500.0,Restaurant,food,Restaurant,2025-02-28 00:00:00
+325,Rakesh,-1200.0,Phone bill,bills,Operator,2025-02-02 00:00:00
+326,Rakesh,-1800.0,Grocery,food,BigBasket,2025-02-04 00:00:00
+327,Rakesh,-600.0,Metro recharge,transport,Metro,2025-02-07 00:00:00
+328,Rakesh,-2500.0,Electricity bill,bills,Board,2025-02-12 00:00:00
+329,Rakesh,-900.0,Uber ride,transport,Uber,2025-02-15 00:00:00
+330,Rakesh,-3200.0,Zomato and restaurant,food,Zomato,2025-02-18 00:00:00
+331,Rakesh,-1500.0,Internet bill,bills,Provider,2025-02-20 00:00:00
+332,Rakesh,-1100.0,Coffee and snacks,food,Cafe,2025-02-25 00:00:00
+333,Rakesh,-2000.0,Online shopping,shopping,Flipkart,2025-02-26 00:00:00
+334,Rakesh,-800.0,Cab to airport,transport,Uber,2025-02-27 00:00:00
+335,Rakesh,50000.0,Monthly salary,other,Company,2025-03-01 00:00:00
+336,Rakesh,-15000.0,Hostel,other,,2026-05-20 00:00:00
+337,Rakesh,-200.0,Vegetables,food,,2026-05-20 00:00:00
+338,Rakesh,-467.0,Uber,transport,,2026-05-20 00:00:00
+339,Rakesh,-559.0,Rapido,transport,,2026-05-20 00:00:00
+340,Rakesh,-340.0,grocery,other,,2026-04-20 00:00:00

@@ -16,7 +16,14 @@ from email.message import EmailMessage
 # Add src to path
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
-from src.data_models import Transaction, UserProfile
+from src.data_models import (
+    Transaction,
+    UserProfile,
+    db,
+    DBUser,
+    DBTransaction,
+    DBBudget
+)
 from src.pipeline import FinanceMLPipeline
 from src.example_loader import ExampleDataLoader
 from src.csv_loader import CSVDataLoader
@@ -27,7 +34,12 @@ from src.category_predictor import predict_category
 
 
 app = Flask(__name__)
-app.secret_key = 'your-secret-key-here'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///finance.db'
+
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db.init_app(app)
+app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
 
 # Data files for persistence (enter by email, saved data)
 DATA_TRANSACTIONS_CSV = os.path.join("data", "transactions.csv")
@@ -162,6 +174,17 @@ def append_user_to_csv(user_id, email, monthly_income, savings_goal=0.0):
         w = __import__("csv").writer(f)
         w.writerow([str(user_id), str(email), float(monthly_income), float(savings_goal)])
 
+        existing_user = DBUser.query.filter_by(email=email).first()
+
+    if not existing_user:
+        new_user = DBUser(
+            email=email,
+            name=user_id
+        )
+
+        db.session.add(new_user)
+        db.session.commit()    
+
 
 def _next_transaction_id():
     """Get next transaction ID from data/transactions.csv."""
@@ -193,7 +216,24 @@ def append_transaction_to_csv(transaction):
             data_loader._transactions_cache = None
     except Exception:
         pass
+  
+    db_user = DBUser.query.filter_by(
+    name=transaction.user_id
+    ).first()
 
+    if db_user:
+        new_transaction = DBTransaction(
+            user_id=db_user.id,
+            type="income" if transaction.amount > 0 else "expense",
+            amount=abs(transaction.amount),
+            category=transaction.category,
+            description=transaction.description,
+            merchant=transaction.merchant,
+            date=transaction.timestamp
+        )
+
+        db.session.add(new_transaction)
+        db.session.commit() 
 
 def _count_user_transactions_in_csv(user_id: str) -> int:
     """Count transactions for a user in the persisted CSV (fast, no pandas)."""
@@ -352,10 +392,11 @@ def _chart_data_for_user(user_id: str, focus_month: date = None, scope: str = "6
     # Date range for scope (for pie and trend)
     range_start = months[0] if months else focus
     range_end = _add_months(end_month, 1) if scope != "all" else today + timedelta(days=1)
-    if scope == "all" and transactions:
-        range_start = _month_start(min(tx_date(t) for t in transactions))
-    elif scope == "all":
-        range_start = focus
+    if scope == "all":
+       if transactions:
+         range_start = _month_start(min(tx_date(t) for t in transactions))
+       else:
+         range_start = focus
 
     def in_range(t):
         d = tx_date(t)
@@ -725,7 +766,7 @@ def dashboard(user_id):
     budget_summary.sort(key=lambda x: x["category"])
     
     # Check if pipeline is trained
-    is_trained = pipeline._is_trained
+    is_trained = getattr(pipeline, "_is_trained", False)
     
     # Get insights if trained (works with any amount of data)
     insights = None
@@ -808,7 +849,11 @@ def dashboard(user_id):
     chart_data = _chart_data_for_user(user_id, focus_month=focus_month, scope=scope_param)
     focus_month_label = f"{calendar.month_abbr[focus_month.month]} {focus_month.year}"
     # Sorted list for dashboard (latest first, cap at 50 so charts and list use same data)
-    transactions_sorted = sorted(transactions or [], key=lambda t: getattr(t, 'timestamp', datetime.min), reverse=True)
+    transactions_sorted = sorted(
+    transactions or [],
+    key=lambda t: getattr(t, 'timestamp', datetime.now()),
+    reverse=True
+    )
     transactions_display = transactions_sorted[:TRANSACTIONS_DISPLAY_LIMIT]
     return render_template('dashboard.html', 
                          user_id=user_id,
@@ -838,14 +883,13 @@ def add_transaction(user_id):
     pipeline, data_loader = initialize_pipeline()
     
     if request.method == 'POST':
-        amount = float(request.form.get('amount', 0))
+        amount = _safe_float(request.form.get('amount'), 0.0)
         description = request.form.get('description', '')
         category = request.form.get('category', '')
         merchant = request.form.get('merchant', '')
         tx_timestamp = _parse_transaction_date(request.form.get('transaction_date')) or datetime.now()
 
         # Auto-predict category if user didn't choose one
-        predicted = None
         if not category:
             predicted = predict_category(description, merchant)
             category = predicted
@@ -1004,6 +1048,8 @@ def api_add_transaction(user_id):
         category = (payload.get("category") or "").strip()
         merchant = (payload.get("merchant") or "").strip()
         kind = (payload.get("kind") or "expense").strip().lower()
+        if kind not in ["income", "expense"]:
+           kind = "expense"
         tx_timestamp = _parse_transaction_date(
             payload.get("transaction_date") or payload.get("date") or ""
         ) or datetime.now()
@@ -1093,6 +1139,9 @@ def update_budgets():
 if __name__ == '__main__':
     ensure_data_files()
     initialize_pipeline()
+    with app.app_context():
+        db.create_all()
+
     print("\n" + "="*70)
     print("Finance ML Pipeline Web Application")
     print("="*70)
