@@ -1,4 +1,5 @@
-# Finance ML Pipeline (IntelliBank) — Mini Project
+````md
+# Finance ML Pipeline (IntelliBank) — Full Stack Finance Mini App
 
 A **Flask-based personal finance mini app** enhanced with **Machine Learning + interactive dashboard UI**.
 
@@ -7,7 +8,10 @@ You can:
 - Add transactions (expense or income)
 - Train ML models and get insights
 - View **Financial Insights charts** (Chart.js)
-- Set **category budgets** (CSV-backed) and track spending vs limits
+- Set **category budgets** and track spending vs limits
+- Persistent SQLite database integration using Flask-SQLAlchemy
+- CSV + Database hybrid storage support
+- Multi-user transaction persistence
 - Get **smart rule-based notifications**
 - Receive **real-time email alerts using EmailJS**
 - See a **Finance Health Score (0–100)**
@@ -134,7 +138,10 @@ This is a clean flow for a **5–7 minute** mini-project presentation.
 ### Part C — Technical architecture (60–90 sec)
 
 Explain the pipeline and integrations briefly:
-- **Storage**: CSV sample data + in-memory additions; budgets in CSV
+- **Storage**:
+  - CSV persistence for sample/demo datasets
+  - SQLite database (finance.db) using Flask-SQLAlchemy
+  - Hybrid persistence architecture (CSV + Database)
 - **Backend**: Flask routes + lightweight JSON APIs
 - **ML**: anomaly detection, categorization, savings & expense analyzers
 - **Frontend**: template-based UI with reusable modal/toast utilities, Chart.js for visualization
@@ -164,7 +171,7 @@ Dashboard section **Financial Insights**:
 
 Automatically aggregates from transactions and updates dynamically after **Quick Add**.
 
-### 3) Budget tracking (CSV-backed)
+### 3) Budget tracking
 - Budgets stored in: `data/budgets.csv`
 - Dashboard shows **Budget Summary**
 - Modal **Manage Budgets** writes to CSV
@@ -196,9 +203,14 @@ Weights:
 
 ## How It Works (Data Flow)
 
-1) Transactions come from a **DataLoader**:
-- `CSVDataLoader` reads `data/sample_transactions.csv`, `data/sample_users.csv`
-- New transactions are added in-memory via web UI / APIs
+1) Transactions come from multiple persistence layers:
+- CSVDataLoader reads:
+  - data/sample_transactions.csv
+  - data/sample_users.csv
+- New transactions are persisted into:
+  - SQLite database (finance.db)
+  - CSV storage for demo continuity
+- Flask APIs synchronize dashboard + storage layers
 
 2) The **FinanceMLPipeline** trains and generates outputs:
 - anomaly detector
@@ -235,11 +247,58 @@ Weights:
 
 ---
 
-## Data Files
+## Data Files & Database
 
-- `data/sample_transactions.csv` — sample transactions (expenses are negative)
+### CSV Files
+- `data/sample_transactions.csv` — sample transactions
 - `data/sample_users.csv` — sample user profiles
-- `data/budgets.csv` — category budgets per user (CSV-backed)
+- `data/budgets.csv` — category budgets per user
+- `data/transactions.csv` — persisted transaction storage
+- `data/users.csv` — persisted registered users
+
+### SQLite Database
+- `instance/finance.db`
+  - db_user table
+  - db_transaction table
+  - db_budget table
+
+---
+
+## Database Integration
+
+The project now supports persistent SQLite database storage using Flask-SQLAlchemy.
+
+### Database File
+
+```text
+instance/finance.db
+```
+
+### Database Tables
+- db_user
+- db_transaction
+- db_budget
+
+### Features Enabled
+- Persistent user storage
+- Persistent transaction history
+- Multi-user support
+- Dashboard data persistence after restart
+- Hybrid CSV + SQLite architecture
+
+### Initialization
+
+The database initializes automatically when running:
+
+```bash
+python app.py
+```
+
+Tables are created using:
+
+```python
+db.create_all()
+```
 
 ---
 
@@ -247,6 +306,8 @@ Weights:
 
 - Python
 - Flask
+- Flask-SQLAlchemy
+- SQLite
 - Chart.js
 - JavaScript
 - HTML/CSS
@@ -271,9 +332,10 @@ python app.py
 
 ## Future Improvements
 
-- Database integration (SQLite/PostgreSQL)
+- PostgreSQL/MySQL production migration
 - User authentication system
 - Export reports (PDF/Excel)
 - Dark mode UI
 - Stronger ML categorization model
 - Multi-user notification support
+````
